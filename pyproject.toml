@@ -10,7 +10,7 @@ readme = "README.md"
 license = "PolyForm-Noncommercial-1.0.0"
 license-files = ["LICENSE", "LICENSES/*"]
 requires-python = ">=3.10"
-authors = [{ name = "Иванова Дарья Сергеевна" }]
+authors = [{ name = "Гребенкин Егор Дмитриевич" }, { name = "Иванова Дарья Сергеевна" }]
 classifiers = [
     "Programming Language :: Python :: 3",
     "Topic :: Scientific/Engineering :: GIS",

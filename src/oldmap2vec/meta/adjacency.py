@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
-# Copyright (c) 2026 Иванова Дарья Сергеевна and the oldmap2vec contributors
+# Copyright (c) 2026 Гребенкин Егор Дмитриевич, Иванова Дарья Сергеевна and the oldmap2vec contributors
 """Соседние листы по подписям у середин сторон рамки → собственная номенклатура.
 
 OCR мелких подписей в разрывах рамки ненадёжен (теряет букву, путает цифры), поэтому для каждой

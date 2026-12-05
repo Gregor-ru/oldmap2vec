@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
-# Copyright (c) 2026 Иванова Дарья Сергеевна and the oldmap2vec contributors
+# Copyright (c) 2026 Гребенкин Егор Дмитриевич, Иванова Дарья Сергеевна and the oldmap2vec contributors
 """Этап «ingest» (ответственный: chat-0).
 
 Вход:  файл скана (TIFF/JPEG/PNG/BMP)

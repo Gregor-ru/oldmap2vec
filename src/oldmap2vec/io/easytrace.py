@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
-# Copyright (c) 2026 Иванова Дарья Сергеевна and the oldmap2vec contributors
+# Copyright (c) 2026 Гребенкин Егор Дмитриевич, Иванова Дарья Сергеевна and the oldmap2vec contributors
 """Чтение проекта Easy Trace (*.jet + *.VDB) — закрытый формат, разобран по образцам.
 
 Используется, чтобы брать готовую ручную разметку студентов как эталон для оценки

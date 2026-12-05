@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
-"""Чтение проекта Easy Trace с готовой разметкой (данные практики, в git не входят)."""
+"""Чтение проекта Easy Trace с готовой разметкой (локальные данные, в git не входят)."""
 from pathlib import Path
 
 import pytest
@@ -9,7 +9,7 @@ JET = DATA / "зыковский.jet"
 
 pytestmark = [
     pytest.mark.realdata,
-    pytest.mark.skipif(not JET.exists(), reason="нет данных практики unknown_data/"),
+    pytest.mark.skipif(not JET.exists(), reason="нет локальных данных unknown_data/"),
 ]
 
 

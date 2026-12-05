@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
-# Copyright (c) 2026 Иванова Дарья Сергеевна and the oldmap2vec contributors
+# Copyright (c) 2026 Гребенкин Егор Дмитриевич, Иванова Дарья Сергеевна and the oldmap2vec contributors
 """Плашки легенды: однотонные прямоугольники в тёмной обводке, сравнимого размера, в столбце.
 
 1. «Хребет» (black-hat) = тонкая тёмная обводка; контуры с дырками, которые почти целиком

@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
-# Copyright (c) 2026 Иванова Дарья Сергеевна and the oldmap2vec contributors
+# Copyright (c) 2026 Гребенкин Егор Дмитриевич, Иванова Дарья Сергеевна and the oldmap2vec contributors
 """База знаний условных знаков (ответственный за ДАННЫЕ: chat-1, за код: chat-0).
 
 Данные лежат в каталоге ``kb/`` в корне репозитория (CC BY-NC 4.0):

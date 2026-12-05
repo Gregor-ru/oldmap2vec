@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
-# Copyright (c) 2026 Иванова Дарья Сергеевна and the oldmap2vec contributors
+# Copyright (c) 2026 Гребенкин Егор Дмитриевич, Иванова Дарья Сергеевна and the oldmap2vec contributors
 """Разбор строк зарамочного оформления в SheetMeta (без OCR).
 
 Регулярные выражения рассчитаны на мусор OCR и на дореформенную орфографию

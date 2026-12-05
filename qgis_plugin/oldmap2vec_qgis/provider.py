@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
-# Copyright (c) 2026 Иванова Дарья Сергеевна and the oldmap2vec contributors
+# Copyright (c) 2026 Гребенкин Егор Дмитриевич, Иванова Дарья Сергеевна and the oldmap2vec contributors
 """Processing-провайдер: по алгоритму на этап конвейера (реализует chat-7).
 
 Граница лицензий: здесь НЕЛЬЗЯ делать `import oldmap2vec`. Ядро вызывается

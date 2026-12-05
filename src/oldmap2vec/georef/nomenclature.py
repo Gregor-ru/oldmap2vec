@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
-# Copyright (c) 2026 Иванова Дарья Сергеевна and the oldmap2vec contributors
+# Copyright (c) 2026 Гребенкин Егор Дмитриевич, Иванова Дарья Сергеевна and the oldmap2vec contributors
 """Номенклатура советских топокарт: код листа → масштаб и границы (градусы СК-42).
 
 Без GDAL, чистая математика. См. tests/test_georef_nomenclature.py.
