@@ -1,0 +1,76 @@
+source_class,synonym
+arable,пашни
+arable,пахотные земли
+arable,пахота
+arable_irrigated,пашня орошаемая
+arable_irrigated,орошаемая пашня
+fallow,залежи
+fallow,залежные земли
+hayfield,сенокосы
+hayfield,сенокос
+hayfield,сенные покосы
+hayfield,покосы
+hayfield,луга
+hayfield,луг
+hayfield_improved,сенокосы улучшенные
+pasture,пастбища
+pasture,пастбище
+pasture,выгон
+pasture,выгоны
+pasture,джайляу
+orchard,сады
+orchard,садовые участки
+berry,ягодники
+vineyard,виноградники
+forest,леса
+forest,лес смешанный
+forest,лес хвойный
+forest,лес лиственный
+forest,лесные земли
+forest,лесная площадь
+forest,лес строевой
+clearcut,вырубки
+clearcut,гари
+clearcut,вырубка
+shrub,кустарники
+shrub,кустарниковые заросли
+wetland,болота
+wetland,болото
+wetland,болота и топи
+wetland,топи
+water,озера
+water,озеро
+water,озера пресные
+water,озера соленые
+water,пруды
+water,пруд
+water,под водой
+water,водоемы
+water,водная поверхность
+water,воды
+river_area,реки
+river_line,река
+river_line,речки
+canal,каналы
+canal,канавы
+canal,арыки
+settlement,поселения
+settlement,населенные пункты
+settlement,усадьбы
+settlement,селения
+settlement,зимовки
+road,дороги
+road,дорога
+road,проселочные дороги
+road,почтовые дороги
+sand,пески
+sand,песок
+bare_rock,скалы
+bare_rock,каменистые россыпи
+saltmarsh,солончаки
+quarry,карьеры
+cemetery,кладбища
+cemetery,кладбище
+park,парки
+boundary_landuse,граница землепользования
+boundary_landuse,границы землепользования

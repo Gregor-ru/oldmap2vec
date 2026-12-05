@@ -1,0 +1,11 @@
+[general]
+name=oldmap2vec
+qgisMinimumVersion=3.28
+description=Оцифровка сканов старых советских карт: запуск конвейера oldmap2vec из QGIS Processing
+about=Тонкая обёртка над CLI oldmap2vec (ставится отдельно: pip install oldmap2vec). Плагин распространяется под GPL-2.0-or-later; само ядро oldmap2vec — под PolyForm Noncommercial 1.0.0 и вызывается как внешняя программа.
+version=0.0.1
+author=Иванова Дарья Сергеевна
+email=TODO
+repository=TODO
+experimental=True
+hasProcessingProvider=yes

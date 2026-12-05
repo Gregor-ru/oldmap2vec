@@ -1,0 +1,25 @@
+# conda / mamba / pixi: самый надёжный способ поставить GDAL на Windows.
+#   conda env create -f environment.yml && conda activate oldmap2vec && pip install -e .[dev]
+name: oldmap2vec
+channels: [conda-forge]
+dependencies:
+  - python=3.11
+  - gdal>=3.8
+  - rasterio
+  - pyproj
+  - shapely>=2
+  - geopandas
+  - pyogrio
+  - numpy
+  - pillow
+  - opencv
+  - scikit-image
+  - pydantic>=2
+  - typer
+  - pyyaml
+  - jsonschema
+  - tesseract          # OCR; язык rus: tesseract-data-rus или скачать rus.traineddata
+  - pytesseract
+  - pytest
+  - ruff
+  - pip

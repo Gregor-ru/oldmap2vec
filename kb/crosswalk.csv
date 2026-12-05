@@ -1,0 +1,33 @@
+source_class,name_ru,geometry,osm_tags,corine,rr_ugodye,rr_vri,rsc_code,reliability,notes
+arable,Пашня,area,landuse=farmland,211,пашня,1.2,,assumed,
+arable_irrigated,Пашня орошаемая,area,landuse=farmland;irrigation=yes,212,пашня,1.2,,assumed,
+fallow,Залежь,area,landuse=farmland;disused=yes,231,залежь,1.2,,assumed,нет точного аналога в OSM/CORINE; при зарастании — 243/324
+hayfield,Сенокос,area,landuse=meadow;meadow=agricultural,231,сенокосы,1.19,,assumed,
+hayfield_improved,Сенокос улучшенный,area,landuse=meadow;meadow=agricultural,231,сенокосы,1.19,,assumed,
+pasture,Пастбище,area,landuse=meadow;meadow=pasture,231,пастбища,1.20,,assumed,степные пастбища — natural=grassland
+orchard,Сад,area,landuse=orchard,222,многолетние насаждения,1.5,,assumed,
+berry,Ягодник,area,landuse=orchard;trees=berry_plants,222,многолетние насаждения,1.5,,assumed,
+vineyard,Виноградник,area,landuse=vineyard,221,многолетние насаждения,1.5,,assumed,
+tea,Чайная плантация,area,landuse=farmland;crop=tea,222,многолетние насаждения,1.5,,assumed,
+garden_plots,Огороды / приусадебные участки,area,landuse=allotments,242,,2.2,,assumed,
+forest,Лес,area,landuse=forest,313,лесные земли,10.0,,assumed,CORINE 311/312/313 по породам если известны
+clearcut,Вырубка / гарь,area,landuse=forest;forest:type=clear_cut,324,лесные земли,10.0,,assumed,
+young_forest,Молодняк / питомник,area,landuse=forest,324,лесные земли,10.0,,assumed,питомник — landuse=plant_nursery
+shrub,Кустарник,area,natural=scrub,324,кустарники,,,assumed,
+wetland,Болото,area,natural=wetland,411,болота,,,assumed,торфяное — wetland=bog и CORINE 412
+water,Водоём,area,natural=water,512,под водой,,,assumed,
+river_area,Река (площадная),area,natural=water;water=river,511,под водой,,,assumed,
+canal,Канал / канава,line,waterway=canal,511,под водой,,,assumed,канава — waterway=ditch
+river_line,Река (линейная),line,waterway=river,511,,,,assumed,ручей — waterway=stream
+settlement,Населённый пункт / усадьбы,area,landuse=residential,112,земли населённых пунктов,,,assumed,
+farmyard,Усадьба колхоза / ферма / хоз. двор,area,landuse=farmyard,121,,1.15,,assumed,
+road,Дорога,line,highway=road,122,под дорогами,,,assumed,класс дороги уточнять по знаку
+sand,Пески,area,natural=sand,331,прочие земли,,,assumed,
+bare_rock,Каменистые россыпи / скалы,area,natural=bare_rock,332,прочие земли,,,assumed,
+saltmarsh,Солончак,area,natural=wetland;wetland=saltmarsh,421,прочие земли,,,assumed,
+quarry,Карьер,area,landuse=quarry,131,нарушенные земли,,,assumed,
+cemetery,Кладбище,area,landuse=cemetery,,,12.1,,assumed,в CORINE нет отдельного класса
+park,Парк / сквер,area,leisure=park,141,,5.0,,assumed,
+boundary_landuse,Граница землепользования,line,boundary=administrative,,,,,assumed,граница колхоза/совхоза; тег уточнять
+boundary_contour,Граница контура угодий,line,,,,,,assumed,служебная линия; не экспортируется в OSM
+unclassified,Не классифицировано,area,,,,,,verified,служебный класс

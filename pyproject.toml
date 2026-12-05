@@ -1,0 +1,70 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "oldmap2vec"
+dynamic = ["version"]
+description = "Оцифровка сканов старых советских карт (топокарты, планы землепользования колхозов) в векторные данные с классификацией по легенде"
+readme = "README.md"
+license = "PolyForm-Noncommercial-1.0.0"
+license-files = ["LICENSE", "LICENSES/*"]
+requires-python = ">=3.10"
+authors = [{ name = "Иванова Дарья Сергеевна" }]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Topic :: Scientific/Engineering :: GIS",
+    "Natural Language :: Russian",
+]
+dependencies = [
+    "typer>=0.12",
+    "pydantic>=2.5",
+    "pyyaml>=6",
+    "jsonschema>=4",
+    "numpy>=1.24",
+    "pillow>=10",
+    "opencv-python-headless>=4.8",
+    "scikit-image>=0.22",
+    "scipy>=1.11",
+    "affine>=2.4",
+    "rasterio>=1.3",
+    "pyproj>=3.6",
+    "shapely>=2.0",
+    "geopandas>=0.14",
+    "pyogrio>=0.7",
+    "pytesseract>=0.3.10",
+]
+
+[project.optional-dependencies]
+# OCR: pytesseract в основных зависимостях + системный Tesseract с языком rus
+ocr-paddle = ["paddleocr>=2.7", "paddlepaddle>=2.6"]
+ml = ["torch>=2.2", "segmentation-models-pytorch>=0.3"]
+dxf = ["ezdxf>=1.1"]
+gui = ["fastapi>=0.110", "uvicorn>=0.29", "python-multipart>=0.0.9"]
+dev = ["pytest>=8", "ruff>=0.4"]
+
+[project.scripts]
+oldmap2vec = "oldmap2vec.cli:app"
+
+[tool.hatch.version]
+path = "src/oldmap2vec/__init__.py"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/oldmap2vec"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = [
+    "geo: тесты, которым нужен GDAL/rasterio/geopandas",
+    "ocr: нужен Tesseract с языком rus",
+    "realdata: прогон на реальных сканах из samples/",
+]
+
+[tool.ruff]
+line-length = 130
+target-version = "py310"
+extend-exclude = ["qgis_plugin"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+ignore = ["UP007", "UP045", "UP006", "UP035", "B008", "E501", "B905", "E731", "B007"]  # Optional/List — ради ясности контрактов; Typer-дефолты

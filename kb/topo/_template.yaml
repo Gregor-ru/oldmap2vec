@@ -1,0 +1,25 @@
+# Шаблон редакции (файлы с «_» в начале загрузчик пропускает).
+# Скопируйте в topo/<масштабы>_<год>.yaml и заполните по скану книги «Условные знаки…».
+edition: topo_25k-100k_yyyy
+map_type: topo
+scales: [25000, 50000, 100000]
+valid_from: 1963
+valid_to: null
+title: "Условные знаки для топографических карт масштабов 1:25 000, 1:50 000, 1:100 000"
+publisher: "ГУГК"
+source:
+  citation: "Условные знаки … М.: Недра, YYYY"
+  url: ""
+  pages: ""
+reliability: assumed
+symbols:
+  - id: forest_mixed
+    name_ru: Лес смешанный
+    source_class: forest
+    geometry: area
+    colors:
+      - {rgb: [190, 220, 160], tol_lab: 12, role: fill}
+    pattern: symbol_fill
+    samples: [samples/topo_25k-100k_yyyy/forest_mixed.png]
+    reliability: assumed
+    notes: "цвет-пример, заменить измеренным со скана"

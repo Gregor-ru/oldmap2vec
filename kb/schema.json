@@ -1,0 +1,64 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "oldmap2vec/kb/edition",
+  "title": "Редакция условных знаков",
+  "type": "object",
+  "required": ["edition", "map_type", "scales", "valid_from", "title", "source", "reliability", "symbols"],
+  "additionalProperties": false,
+  "properties": {
+    "edition": {"type": "string", "pattern": "^[a-z0-9_\\-]+$", "description": "Уникальный id, например topo_25k-100k_1963"},
+    "map_type": {"enum": ["topo", "landuse", "soil"]},
+    "scales": {"type": "array", "items": {"type": "integer", "minimum": 500}, "minItems": 1},
+    "valid_from": {"type": "integer", "minimum": 1900, "maximum": 2030},
+    "valid_to": {"type": ["integer", "null"]},
+    "title": {"type": "string"},
+    "publisher": {"type": "string"},
+    "source": {"$ref": "#/$defs/source"},
+    "reliability": {"$ref": "#/$defs/reliability"},
+    "notes": {"type": "string"},
+    "symbols": {"type": "array", "items": {"$ref": "#/$defs/symbol"}}
+  },
+  "$defs": {
+    "reliability": {
+      "enum": ["verified", "assumed"],
+      "description": "verified — сверено по скану первоисточника; assumed — по вторичным источникам/памяти"
+    },
+    "source": {
+      "type": "object",
+      "required": ["citation"],
+      "additionalProperties": false,
+      "properties": {
+        "citation": {"type": "string", "description": "Библиографическая ссылка"},
+        "url": {"type": "string"},
+        "pages": {"type": "string"}
+      }
+    },
+    "color": {
+      "type": "object",
+      "required": ["rgb"],
+      "additionalProperties": false,
+      "properties": {
+        "rgb": {"type": "array", "items": {"type": "integer", "minimum": 0, "maximum": 255}, "minItems": 3, "maxItems": 3},
+        "tol_lab": {"type": "number", "minimum": 0, "description": "Допуск ΔE (CIE76) при сопоставлении"},
+        "role": {"enum": ["fill", "line", "hatch", "symbol", "text"]}
+      }
+    },
+    "symbol": {
+      "type": "object",
+      "required": ["id", "name_ru", "source_class", "geometry"],
+      "additionalProperties": false,
+      "properties": {
+        "id": {"type": "string", "pattern": "^[a-z0-9_]+$"},
+        "name_ru": {"type": "string"},
+        "source_class": {"type": "string", "description": "id из kb/crosswalk.csv"},
+        "geometry": {"enum": ["area", "line", "point"]},
+        "colors": {"type": "array", "items": {"$ref": "#/$defs/color"}},
+        "pattern": {"enum": ["fill", "hatch", "dots", "symbol_fill", "outline", "line_solid", "line_dashed", "point_symbol", "text_letter"]},
+        "letters": {"type": "array", "items": {"type": "string"}, "description": "Буквенные пометки в контуре, например «П»"},
+        "samples": {"type": "array", "items": {"type": "string"}, "description": "Пути к эталонным вырезкам относительно kb/"},
+        "reliability": {"$ref": "#/$defs/reliability"},
+        "notes": {"type": "string"}
+      }
+    }
+  }
+}

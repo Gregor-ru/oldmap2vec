@@ -1,0 +1,33 @@
+# ЧЕРНОВИК (chat-1 заполняет цвета, штриховки и эталоны по реальным планам).
+# Перечень угодий — по Инструкции 1980 г. и описаниям знаков с/х планов;
+# цвета НЕ указаны намеренно: в нормативных текстах их не нашли (см. docs/research/02).
+edition: landuse_1980
+map_type: landuse
+scales: [5000, 10000, 25000]
+valid_from: 1981
+valid_to: null
+title: "Планы внутрихозяйственного землеустройства (Инструкция МСХ РСФСР 15.07.1980)"
+publisher: "МСХ РСФСР"
+source:
+  citation: "Инструкция по внутрихозяйственному землеустройству. Утв. МСХ РСФСР 15.07.1980, действует с 01.01.1981"
+  url: "https://meganorm.ru/mega_doc/norm/instrukciya/0/instruktsiya_po_vnutrikhozyaystvennomu_zemleustroystvu.html"
+reliability: assumed
+notes: "Заменила инструкцию 1973 г. Планы бывают иллюминованные, неиллюминованные и карандашные."
+symbols:
+  - {id: arable, name_ru: Пашня, source_class: arable, geometry: area, pattern: text_letter, letters: ["П"], reliability: assumed}
+  - {id: arable_irrigated, name_ru: Пашня орошаемая, source_class: arable_irrigated, geometry: area, reliability: assumed}
+  - {id: fallow, name_ru: Залежь, source_class: fallow, geometry: area, reliability: assumed}
+  - {id: hayfield, name_ru: Сенокос, source_class: hayfield, geometry: area, reliability: assumed}
+  - {id: hayfield_improved, name_ru: Сенокос улучшенный, source_class: hayfield_improved, geometry: area, reliability: assumed}
+  - {id: pasture, name_ru: Пастбище, source_class: pasture, geometry: area, reliability: assumed}
+  - {id: orchard, name_ru: Сад, source_class: orchard, geometry: area, reliability: assumed}
+  - {id: berry, name_ru: Ягодник, source_class: berry, geometry: area, reliability: assumed}
+  - {id: forest, name_ru: Лес, source_class: forest, geometry: area, reliability: assumed}
+  - {id: shrub, name_ru: Кустарник, source_class: shrub, geometry: area, reliability: assumed}
+  - {id: wetland, name_ru: Болото, source_class: wetland, geometry: area, reliability: assumed}
+  - {id: water, name_ru: Под водой, source_class: water, geometry: area, reliability: assumed}
+  - {id: settlement, name_ru: Усадьбы / населённые пункты, source_class: settlement, geometry: area, reliability: assumed}
+  - {id: farmyard, name_ru: Хозяйственные дворы, source_class: farmyard, geometry: area, reliability: assumed}
+  - {id: road, name_ru: Дороги, source_class: road, geometry: line, reliability: assumed}
+  - {id: boundary_landuse, name_ru: Граница землепользования, source_class: boundary_landuse, geometry: line, reliability: assumed}
+  - {id: boundary_contour, name_ru: Граница контура угодий, source_class: boundary_contour, geometry: line, reliability: assumed}
