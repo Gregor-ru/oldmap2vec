@@ -6,22 +6,32 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <style>
-body{margin:0;font:14px system-ui,sans-serif;display:flex;height:100vh;color:#222}
-#side{width:360px;padding:12px;overflow:auto;border-right:1px solid #ccc;box-sizing:border-box}
+:root{--bg:#f6f7f9;--panel:#ffffff;--text:#1d2330;--muted:#5d6675;--line:#dde1e7;--accent:#2f6fde;--accent-bg:#eaf1fd;--ok:#d4efd6;--ok-t:#1d5e27;--cur:#fff0c2;--cur-t:#6b5300;--err:#fbd9d9;--err-t:#8a1c1c;--chip:#eceff3;color-scheme:light dark}
+@media (prefers-color-scheme:dark){:root{--bg:#14171c;--panel:#1c2027;--text:#e6e9ee;--muted:#9aa3b1;--line:#2e343e;--accent:#6ea0ff;--accent-bg:#1f2b40;--ok:#1f3d25;--ok-t:#9fe0a8;--cur:#3d3417;--cur-t:#f5d77a;--err:#462022;--err-t:#ffb3b3;--chip:#2a2f38}}
+*{box-sizing:border-box}
+body{margin:0;font:14px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif;display:flex;height:100vh;color:var(--text);background:var(--bg)}
+#side{width:370px;padding:16px 16px 24px;overflow:auto;background:var(--panel);border-right:1px solid var(--line)}
 #main{flex:1;position:relative}
-#map{position:absolute;inset:0;background:#eee}
-#drop{border:2px dashed #888;padding:16px;text-align:center;border-radius:6px;color:#555}
-#drop.over{background:#e8f0ff;border-color:#36c}
-.sheet{border:1px solid #ccc;border-radius:6px;padding:8px;margin:8px 0;cursor:pointer}
-.sheet.sel{border-color:#36c;background:#f3f7ff}
-.st{display:inline-block;padding:1px 5px;margin:1px;border-radius:3px;background:#ddd;font-size:11px}
-.st.ok{background:#bfe5bf}.st.cur{background:#ffe08a}.st.err{background:#f5a3a3}
-.err{color:#b00;font-size:12px;word-break:break-word}
-button{padding:5px 10px;margin:2px 0;cursor:pointer}
-.sw{display:inline-block;width:14px;height:14px;vertical-align:middle;margin-right:6px;border:1px solid #666}
-h3{margin:12px 0 4px}
-#legend{position:absolute;right:8px;bottom:24px;z-index:1000;background:#fffe;padding:6px 10px;border-radius:6px;max-width:260px;max-height:40%;overflow:auto}
-label.f{display:block}
+#map{position:absolute;inset:0;background:var(--bg)}
+h3{margin:18px 0 8px;font-size:13px;font-weight:650;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+h3:first-child{margin-top:0}
+#drop{border:2px dashed var(--line);padding:18px;text-align:center;border-radius:10px;color:var(--muted);transition:.15s}
+#drop.over{background:var(--accent-bg);border-color:var(--accent);color:var(--text)}
+.sheet{border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:8px 0;cursor:pointer;background:var(--panel)}
+.sheet.sel{border-color:var(--accent);background:var(--accent-bg)}
+.st{display:inline-block;padding:1px 6px;margin:2px 2px 2px 0;border-radius:999px;background:var(--chip);color:var(--muted);font-size:11px}
+.st.ok{background:var(--ok);color:var(--ok-t)}.st.cur{background:var(--cur);color:var(--cur-t)}.st.err{background:var(--err);color:var(--err-t)}
+.err{color:var(--err-t);font-size:12px;word-break:break-word}
+button{font:inherit;padding:6px 12px;margin:6px 6px 2px 0;cursor:pointer;border-radius:8px;border:1px solid var(--accent);background:var(--accent);color:#fff}
+button:hover{filter:brightness(1.08)}
+select,input[type=file]{font:inherit;color:var(--text)}
+select{padding:3px 6px;border-radius:6px;border:1px solid var(--line);background:var(--panel)}
+a{color:var(--accent)}
+label,label.f{display:block;padding:2px 0;color:var(--text)}
+label small,.hint{color:var(--muted)}
+input[type=checkbox]{accent-color:var(--accent);margin-right:6px}
+.sw{display:inline-block;width:14px;height:14px;vertical-align:middle;margin-right:8px;border:1px solid var(--line);border-radius:3px}
+#legend{position:absolute;right:10px;bottom:28px;z-index:1000;background:var(--panel);color:var(--text);padding:8px 12px;border-radius:10px;border:1px solid var(--line);max-width:280px;max-height:40%;overflow:auto}
 </style>
 </head>
 <body>

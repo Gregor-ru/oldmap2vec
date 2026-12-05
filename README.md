@@ -41,6 +41,15 @@
       QA-отчёт ◄─ export ◄─ classify ◄─ vectorize ◄─ segment
 ```
 
+![Визуальный интерфейс: импорт, слои разметки поверх скана, экспорт в выбранные форматы](docs/img/gui-light.jpg)
+
+<details><summary>Тёмная тема</summary>
+
+![Тёмная тема](docs/img/gui-dark.jpg)
+
+</details>
+
+
 Каждый этап читает и пишет файлы в рабочем каталоге листа (`work/<лист>/`), поэтому его можно перезапустить или заменить ручной работой. Формат файлов описан в [src/oldmap2vec/contracts.py](src/oldmap2vec/contracts.py).
 
 ## Установка
