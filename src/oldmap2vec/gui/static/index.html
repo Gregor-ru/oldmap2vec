@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>oldmap2vec</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<style>
+body{margin:0;font:14px system-ui,sans-serif;display:flex;height:100vh;color:#222}
+#side{width:360px;padding:12px;overflow:auto;border-right:1px solid #ccc;box-sizing:border-box}
+#main{flex:1;position:relative}
+#map{position:absolute;inset:0;background:#eee}
+#drop{border:2px dashed #888;padding:16px;text-align:center;border-radius:6px;color:#555}
+#drop.over{background:#e8f0ff;border-color:#36c}
+.sheet{border:1px solid #ccc;border-radius:6px;padding:8px;margin:8px 0;cursor:pointer}
+.sheet.sel{border-color:#36c;background:#f3f7ff}
+.st{display:inline-block;padding:1px 5px;margin:1px;border-radius:3px;background:#ddd;font-size:11px}
+.st.ok{background:#bfe5bf}.st.cur{background:#ffe08a}.st.err{background:#f5a3a3}
+.err{color:#b00;font-size:12px;word-break:break-word}
+button{padding:5px 10px;margin:2px 0;cursor:pointer}
+.sw{display:inline-block;width:14px;height:14px;vertical-align:middle;margin-right:6px;border:1px solid #666}
+h3{margin:12px 0 4px}
+#legend{position:absolute;right:8px;bottom:24px;z-index:1000;background:#fffe;padding:6px 10px;border-radius:6px;max-width:260px;max-height:40%;overflow:auto}
+label.f{display:block}
+</style>
+</head>
+<body>
+<div id="side">
+  <h3 style="margin-top:0">1. Импорт</h3>
+  <div id="drop">Перетащите сканы сюда<br>или <input type="file" id="file" multiple accept="image/*,.tif,.tiff"></div>
+  <h3>2. Листы</h3>
+  <div id="sheets"></div>
+  <h3>3. Слои</h3>
+  <label class="f"><input type="checkbox" id="lyClasses" checked> Области по классам</label>
+  <label class="f"><input type="checkbox" id="lyFrame" checked> Рамка</label>
+  <label class="f"><input type="checkbox" id="lyLegend" checked> Плашки легенды</label>
+  <div id="classlist"></div>
+  <h3>4. Экспорт</h3>
+  <div id="fmts"></div>
+  <label class="f">Кодировка:
+    <select id="enc"><option>UTF-8</option><option>CP1251</option></select></label>
+  <button id="doExport">Экспортировать</button>
+  <div id="expRes"></div>
+</div>
+<div id="main"><div id="map"></div></div>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+let sel=null, map=null, layers={}, timer=null;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const api=async(url,opt)=>{const r=await fetch(url,opt);if(!r.ok){let m=r.statusText;try{m=(await r.json()).detail||m}catch(e){}throw new Error(m)}return r.json()};
+
+async function upload(files){
+  if(!files.length)return;
+  const fd=new FormData(); for(const f of files)fd.append('files',f);
+  try{const r=await api('/api/sheets',{method:'POST',body:fd}); sel=r[r.length-1].id}catch(e){alert(e.message)}
+  refresh();
+}
+const drop=$('drop');
+drop.ondragover=e=>{e.preventDefault();drop.classList.add('over')};
+drop.ondragleave=()=>drop.classList.remove('over');
+drop.ondrop=e=>{e.preventDefault();drop.classList.remove('over');upload(e.dataTransfer.files)};
+$('file').onchange=e=>upload(e.target.files);
+
+async function refresh(){
+  const list=await api('/api/sheets');
+  $('sheets').innerHTML=list.map(s=>{
+    const st=s.stage_order.map(n=>`<span class="st ${s.error_stage===n?'err':s.current===n?'cur':s.stages[n]?'ok':''}">${n}</span>`).join('');
+    return `<div class="sheet ${s.id===sel?'sel':''}" data-id="${esc(s.id)}"><b>${esc(s.id)}</b> ${s.width||''}×${s.height||''}<br>${st}
+      <br><button data-run="${esc(s.id)}" ${s.running?'disabled':''}>${s.running?'Идёт: '+s.current:'Обработать автоматически'}</button>
+      ${s.has_report?` <a href="/api/sheets/${esc(s.id)}/report.html" target="_blank">report.html</a>`:''}
+      ${s.error?`<div class="err">Ошибка этапа «${esc(s.error_stage)}»: ${esc(s.error)}</div>`:''}</div>`}).join('')||'<i>Пока пусто</i>';
+  document.querySelectorAll('.sheet').forEach(el=>el.onclick=()=>{sel=el.dataset.id;refresh();show()});
+  document.querySelectorAll('[data-run]').forEach(b=>b.onclick=async e=>{e.stopPropagation();sel=b.dataset.run;
+    try{await api(`/api/sheets/${sel}/run`,{method:'POST'})}catch(err){alert(err.message)}refresh()});
+  const busy=list.some(s=>s.running);
+  clearTimeout(timer); timer=setTimeout(async()=>{await refresh(); if(busy)show(true)},busy?1500:5000);
+  if(!sel&&list.length){sel=list[0].id;show()}
+}
+
+let shownKey=null;
+async function show(force){
+  if(!sel)return;
+  const s=await api(`/api/sheets/${sel}/status`);
+  const key=sel+'|'+Object.values(s.stages).join('');
+  if(key===shownKey&&!force)return; shownKey=key;
+  if(typeof L==='undefined'){$('map').innerHTML='<p style="padding:20px">Leaflet недоступен (нет сети). Превью: <a href="/api/sheets/'+sel+'/preview" target="_blank">открыть</a></p>';return}
+  if(map){map.remove()} 
+  map=L.map('map',{crs:L.CRS.Simple,minZoom:-5,zoomSnap:0.25});
+  const w=s.width*s.preview_scale,h=s.height*s.preview_scale;
+  const b=[[0,0],[h,w]]; // y вниз: lat=-y
+  const bounds=[[-h,0],[0,w]];
+  L.imageOverlay(`/api/sheets/${sel}/preview`,bounds).addTo(map);
+  map.fitBounds(bounds);
+  layers={};
+  const ll=(x,y)=>[-y,x];
+  if(s.stages.segment){
+    layers.classes=L.imageOverlay(`/api/sheets/${sel}/overlay.png?t=${Date.now()}`,bounds);
+    const lg=await api(`/api/sheets/${sel}/legend`);
+    $('classlist').innerHTML=lg.map(k=>`<div><span class="sw" style="background:rgb(${k.color})"></span>${esc(k.name)}</div>`).join('');
+  } else $('classlist').innerHTML='';
+  if(s.stages.layout){
+    const lay=await api(`/api/sheets/${sel}/layout`);
+    if(lay.frame||lay.map_body)layers.frame=L.polygon((lay.frame||lay.map_body).map(p=>ll(...p)),{color:'#e00',fill:false,weight:2});
+    layers.legend=L.layerGroup((lay.legend_boxes||[]).map(r=>L.rectangle([ll(r[0],r[1]),ll(r[2],r[3])],{color:'#06c',weight:1,fill:false})));
+  }
+  applyLayers();
+}
+function applyLayers(){
+  const on={classes:$('lyClasses').checked,frame:$('lyFrame').checked,legend:$('lyLegend').checked};
+  for(const k in layers){ if(on[k]) layers[k].addTo(map); else map.removeLayer(layers[k]) }
+}
+['lyClasses','lyFrame','lyLegend'].forEach(i=>$(i).onchange=applyLayers);
+
+(async()=>{
+  const f=await api('/api/formats');
+  $('fmts').innerHTML=Object.entries(f).map(([k,v])=>`<label class="f"><input type="checkbox" value="${k}" ${k==='gpkg'||k==='shp'?'checked':''}> ${k.toUpperCase()} <small>${esc(v.note)}</small></label>`).join('');
+})();
+$('doExport').onclick=async()=>{
+  if(!sel){alert('Выберите лист');return}
+  const formats=[...document.querySelectorAll('#fmts input:checked')].map(i=>i.value);
+  $('expRes').textContent='Экспорт…';
+  try{const r=await api(`/api/sheets/${sel}/export`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({formats,encoding:$('enc').value})});
+    $('expRes').innerHTML=`<a href="${r.zip}">Скачать zip</a>`+(r.report?` · <a href="${r.report}" target="_blank">report.html</a>`:'')}
+  catch(e){$('expRes').innerHTML='<span class="err">'+esc(e.message)+'</span>'}
+};
+refresh();
+</script>
+</body>
+</html>

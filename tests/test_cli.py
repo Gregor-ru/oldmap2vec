@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 from typer.testing import CliRunner
 
-from oldmap2vec.cli import EXIT_NOT_IMPLEMENTED, app
+from oldmap2vec.cli import app
 from oldmap2vec.pipeline import STAGE_NAMES
 
 runner = CliRunner()
@@ -31,6 +31,6 @@ def test_kb_select_cli():
     assert "landuse_1980" in res.output
 
 
-def test_gui_stub(tmp_path):
-    res = runner.invoke(app, ["gui", str(tmp_path), "--no-browser"])
-    assert res.exit_code == EXIT_NOT_IMPLEMENTED
+def test_gui_help():
+    res = runner.invoke(app, ["gui", "--help"])
+    assert res.exit_code == 0 and "--port" in res.output

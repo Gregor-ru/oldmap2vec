@@ -40,9 +40,9 @@ from typing import Optional
 
 
 def serve(workspace: Path, host: str = "127.0.0.1", port: int = 8765, open_browser: bool = True) -> None:
-    from ..pipeline import StageNotImplemented
+    from .app import serve as _serve
 
-    raise StageNotImplemented("Визуальный интерфейс пока не реализован (ответственный: chat-7).")
+    _serve(Path(workspace), host=host, port=port, open_browser=open_browser)
 
 
 def default_workspace(path: Optional[Path] = None) -> Path:
